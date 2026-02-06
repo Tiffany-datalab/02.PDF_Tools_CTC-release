@@ -8,7 +8,7 @@
 
     <!-- OCR 區塊 -->
     <div v-if="currentScreen === 'rename'" class="form-box">
-      <h2>報告命名</h2>
+      <h2>1. 報告命名</h2>
 
       <div class="form-row">
         <label>來源資料夾</label>
@@ -32,7 +32,7 @@
 
     <!-- [新增] 報告分類 -->
     <div v-else-if="currentScreen === 'classify'" class="form-box">
-      <h2>報告分類</h2>
+      <h2>2. 報告分類</h2>
 
       <div class="form-row">
         <label>來源資料夾</label>
