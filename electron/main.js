@@ -54,13 +54,14 @@ function createWindow() {
   /* ===== [取代原本的 Menu] 自訂選單 ===== */
   const menu = Menu.buildFromTemplate([
     {
-      label: "功能",
+      label: "功能選單",
       submenu: [
         {
           label: "1. 報告命名",
           click: () => {
             const win = BrowserWindow.getFocusedWindow();
             if (win) win.webContents.send("menu:navigate", { screen: "rename" });
+            mainWindow.setTitle("PDF Tools - 報告命名");
           },
         },
         {
@@ -68,6 +69,7 @@ function createWindow() {
           click: () => {
             const win = BrowserWindow.getFocusedWindow();
             if (win) win.webContents.send("menu:navigate", { screen: "classify" });
+            mainWindow.setTitle("PDF Tools - 報告分類");
           },
         },
       ],
