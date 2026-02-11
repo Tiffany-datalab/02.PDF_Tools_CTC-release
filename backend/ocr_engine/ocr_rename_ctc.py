@@ -482,7 +482,7 @@ def extract_report_id(pdf_path, debug_dir):
                 best_score = cand_score
                 best_text = candidate_text
 
-        # ---------- OCR Debug（開發用，正式版關閉） ----------
+                # ---------- OCR Debug（開發用，正式版關閉） ----------
         # 說明：
         # 這段為 OCR 除錯用途，會輸出 ROI / 前處理影像 / OCR 原始文字
         # 正式給使用者使用時不需要，先整段封印
@@ -490,8 +490,10 @@ def extract_report_id(pdf_path, debug_dir):
 
         if False:
             os.makedirs(debug_dir, exist_ok=True)
+
             roi_img_path = os.path.join(debug_dir, fname.replace(".pdf", "_roi.png"))
             cv2.imwrite(roi_img_path, cv2.cvtColor(roi, cv2.COLOR_RGB2BGR))
+
             pre_img_path = os.path.join(debug_dir, fname.replace(".pdf", "_pre.png"))
             cv2.imwrite(pre_img_path, preprocessed)
 
@@ -499,30 +501,46 @@ def extract_report_id(pdf_path, debug_dir):
             with open(txt_path, "w", encoding="utf-8") as f:
                 f.write(text)
 
-
-        # ---------- 擷取報告編號 ----------
+        # ---------- 擷取報告編號（主流程） ----------
         if report_id:
             print(f"[OCR] 取得報告編號: {report_id}")
             return report_id, has_hyphen_suffix
 
-        # 主流程失敗時，才啟用表格頁備援 OCR
-        fallback_id, fallback_hyphen, fallback_img, fallback_text = _extract_report_id_fallback_for_table(roi)
+        # ---------- 主流程失敗時，才啟用表格頁備援 OCR ----------
+        fallback_id, fallback_hyphen, fallback_img, fallback_text = \
+            _extract_report_id_fallback_for_table(roi)
+
         if fallback_id:
-            if ENABLE_OCR_DEBUG:
-                fallback_img_path = os.path.join(debug_dir, fname.replace(".pdf", "_fallback_pre.png"))
+            # ---------- Fallback OCR Debug（開發用，正式版關閉） ----------
+            # 說明：
+            # 僅用於除錯表格頁 OCR，正式版不輸出任何檔案
+            # 若未來需除錯，可與上方同步解封
+
+            if False:
+                os.makedirs(debug_dir, exist_ok=True)
+
+                fallback_img_path = os.path.join(
+                    debug_dir,
+                    fname.replace(".pdf", "_fallback_pre.png")
+                )
                 cv2.imwrite(fallback_img_path, fallback_img)
-                fallback_txt_path = os.path.join(debug_dir, fname.replace(".pdf", "_fallback_ocr.txt"))
+
+                fallback_txt_path = os.path.join(
+                    debug_dir,
+                    fname.replace(".pdf", "_fallback_ocr.txt")
+                )
                 with open(fallback_txt_path, "w", encoding="utf-8") as f:
                     f.write(fallback_text)
+
             print(f"[OCR][FALLBACK] 取得報告編號: {fallback_id}")
             return fallback_id, fallback_hyphen
 
         print("[OCR][WARN] 未找到報告編號")
         return None, False
-
     except Exception as e:
-        print(f"[OCR][ERROR] {e}", file=sys.stderr)
+        print(f"[OCR][ERROR] 處理失敗: {e}", file=sys.stderr)
         return None, False
+
 
 
 # --------------------------------------------------
