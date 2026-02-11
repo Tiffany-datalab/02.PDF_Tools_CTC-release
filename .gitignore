@@ -32,3 +32,8 @@ ocr_engine/dist/
 ocr_engine/*.spec
 __pycache__/
 *.pyc
+
+# allow ocr_engine exe (git lfs)
+!backend/ocr_engine/dist/
+!backend/ocr_engine/dist/*.exe
+
