@@ -23,7 +23,6 @@ package-lock.json
 .DS_Store
 Thumbs.db
 *spec
-*.exe
 *.txt
 *.pdf
 
