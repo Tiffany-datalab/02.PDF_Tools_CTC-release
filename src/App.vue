@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="container">
-    <!-- [修改] 標題區塊改為 header container -->
+    <!--- [修改] 標題區塊改為 header container --->
     <div class="header">
       <img class="logo" src="/CTC.png" alt="CTC Logo" />
       <h1>PDF Tools</h1>
