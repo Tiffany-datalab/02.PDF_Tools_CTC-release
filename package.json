@@ -13,7 +13,7 @@
   },
   "build": {
     "appId": "com.tiffany_datalab.pdf_tools_ctc",
-    "productName": "PDF小工具",
+    "productName": "PDF 小工具_CTC",
     "artifactName": "pdf_tools_ctc-setup-${version}.${ext}",
     "directories": {
       "buildResources": "public",
@@ -27,8 +27,8 @@
     ],
     "extraResources": [
       {
-        "from": "backend/ocr_engine",
-        "to": "backend/ocr_engine"
+        "from": "backend/ocr_engine/dist",
+        "to": "backend/ocr_engine/dist"
       }
     ],
     "win": {

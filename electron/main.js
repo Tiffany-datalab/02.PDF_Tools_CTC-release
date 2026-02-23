@@ -118,7 +118,7 @@ if (!gotTheLock) {
 function runPythonExe(baseName, args) {
   return new Promise((resolve, reject) => {
     const exePath = app.isPackaged
-      ? path.join(process.resourcesPath, "backend", "ocr_engine", `${baseName}.exe`)
+      ? path.join(process.resourcesPath, "backend", "ocr_engine", "dist", `${baseName}.exe`)
       : path.join(__dirname, "../backend/ocr_engine", `${baseName}.py`);
 
     const command = app.isPackaged ? exePath : "py";

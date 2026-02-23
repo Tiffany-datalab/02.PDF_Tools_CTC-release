@@ -3,7 +3,7 @@
 #  CTC OCR 重新命名工具（Debug）
 # ==========================================
 
-APP_VERSION = "1.2.0-debug"
+APP_VERSION = "1.2.0"
 
 import os
 import re
@@ -13,6 +13,10 @@ import cv2
 
 from pdf2image import convert_from_path
 import pytesseract
+
+import time
+import shutil
+import tempfile
 
 
 # --------------------------------------------------
@@ -600,6 +604,38 @@ def process_pdfs(source_folder, output_folder):
     print(f"RESULT:{len(success)},{len(errors)}", flush=True)
     return success, errors
 
+# ----------刪除"AppData\Local\Temp\_MEI"資料夾-----------
+def get_base_path():
+    if getattr(sys, 'frozen', False):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def cleanup_old_mei_dirs(days=30):
+    temp_dir = tempfile.gettempdir()
+    now = time.time()
+    expire_seconds = days * 24 * 60 * 60
+
+    current_mei = None
+    if getattr(sys, 'frozen', False):
+        current_mei = os.path.abspath(sys._MEIPASS)
+
+    for name in os.listdir(temp_dir):
+        if not name.startswith("_MEI"):
+            continue
+
+        path = os.path.join(temp_dir, name)
+        if not os.path.isdir(path):
+            continue
+
+        if current_mei and os.path.abspath(path) == current_mei:
+            continue
+
+        try:
+            if now - os.path.getmtime(path) > expire_seconds:
+                shutil.rmtree(path, ignore_errors=True)
+        except Exception:
+            pass
 
 # --------------------------------------------------
 def main():
@@ -611,4 +647,5 @@ def main():
 
 
 if __name__ == "__main__":
+    cleanup_old_mei_dirs(days=10) # 啟動時清理 10 天前的舊 MEI 資料夾
     main()
