@@ -25,6 +25,7 @@ Thumbs.db
 *spec
 *.txt
 *.pdf
+*.docx
 
 # Python OCR 打包
 ocr_engine/build/

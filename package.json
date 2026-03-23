@@ -38,8 +38,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "Tiffany-datalab",
-        "repo": "02.PDF_Tools_CTC-release"
+        "owner": "Company-CTC",
+        "repo": "company-pdf-tools-ctc-releases"
       }
     ]
   },
